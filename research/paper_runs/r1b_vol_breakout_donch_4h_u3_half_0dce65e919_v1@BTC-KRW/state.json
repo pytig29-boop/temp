@@ -16,7 +16,7 @@
  "equity": 100000.0,
  "qty": 0.0,
  "position_scale": 1.0,
- "last_ts": "2026-12-01T04:07:00+00:00",
+ "last_ts": "2026-12-01T06:07:00+00:00",
  "start": "2026-11-12T02:02:00+00:00",
  "position": null,
  "cooldown_until": null,
@@ -33,5 +33,5 @@
  "n_decisions": 115,
  "timeframe": "4h",
  "lookback_bars": 50,
- "saved_at": 1796098082.1385148
+ "saved_at": 1796105282.2386737
 }
