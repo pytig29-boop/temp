@@ -4,6 +4,8 @@
 cd "$(dirname "$0")/.." || exit 0
 export SSL_CERT_FILE=/root/.ccr/ca-bundle.crt UV_SYSTEM_CERTS=1; unset UV_NATIVE_TLS
 mkdir -p logs runtime
+# 사용자가 운영을 종료함(2026-12-01). research/program/OPS_STOPPED 가 있으면 수집기·페이퍼를 다시 띄우지 않는다.
+if [ -f research/program/OPS_STOPPED ]; then echo "운영 종료 상태(research/program/OPS_STOPPED) — 수집기·페이퍼 기동 안 함"; exit 0; fi
 (uv sync -q >> logs/session_start.log 2>&1; nohup scripts/restore_data.sh >/dev/null 2>&1 &) &
 nohup scripts/collector_watchdog.sh >/dev/null 2>&1 &
 [ -x scripts/paper_watchdog.sh ] && nohup scripts/paper_watchdog.sh >/dev/null 2>&1 &
